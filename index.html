@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Carta de Amor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { width: 100%; height: 100%; overflow-x: hidden; }
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(180deg, #fff0f5 0%, #fce4ec 30%, #f8bbd0 60%, #f48fb1 100%);
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            padding: 15px;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+                radial-gradient(2px 2px at 50px 80px, rgba(255,255,255,0.8), transparent),
+                radial-gradient(1px 1px at 100px 40px, #fff, transparent),
+                radial-gradient(2px 2px at 150px 90px, rgba(255,255,255,0.6), transparent);
+            background-size: 200px 200px;
+            animation: twinkle 4s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+        @keyframes twinkle { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+        .hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+            overflow: hidden;
+        }
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: #ec407a;
+            opacity: 0;
+            filter: drop-shadow(0 0 8px #f48fb1);
+            animation: floatHeart 8s ease-in-out infinite;
+        }
+        .heart:nth-child(1) { left: 10%; top: 15%; animation-delay: 0s; }
+        .heart:nth-child(2) { left: 85%; top: 20%; animation-delay: 1s; }
+        .heart:nth-child(3) { left: 20%; top: 80%; animation-delay: 2s; }
+        .heart:nth-child(4) { left: 75%; top: 75%; animation-delay: 3s; }
+        .heart:nth-child(5) { left: 50%; top: 8%; animation-delay: 4s; }
+        .heart:nth-child(6) { left: 90%; top: 50%; animation-delay: 5s; }
+        .heart:nth-child(7) { left: 5%; top: 45%; animation-delay: 6s; }
+        .heart:nth-child(8) { left: 60%; top: 85%; animation-delay: 7s; }
+        @keyframes floatHeart {
+            0% { opacity: 0; transform: translateY(0) scale(0.3); }
+            10% { opacity: 1; transform: translateY(-15px) scale(1); }
+            50% { opacity: 0.7; transform: translateY(-50px) scale(0.8); }
+            90% { opacity: 1; transform: translateY(-85px) scale(1.1); }
+            100% { opacity: 0; transform: translateY(-100px) scale(0.5); }
+        }
+        .main-container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 400px;
+        }
+        .envelope-container {
+            position: relative;
+            width: 280px;
+            height: 200px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .envelope-container:hover { transform: scale(1.02); }
+        .envelope-container:active { transform: scale(0.98); }
+        .envelope {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .envelope.open { transform: translateY(-20px); }
+        .envelope-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #f8bbd0 0%, #f48fb1 50%, #ec407a 100%);
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 10px 30px rgba(236, 64, 122, 0.3), inset 0 -5px 15px rgba(255,255,255,0.3);
+        }
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 90px;
+            background: linear-gradient(180deg, #fce4ec 0%, #f8bbd0 100%);
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-origin: top center;
+            z-index: 5;
+            box-shadow: 0 -3px 10px rgba(0,0,0,0.05);
+        }
+        .envelope.open .envelope-flap { transform: rotateX(180deg) translateY(-10px); }
+        .envelope-lines {
+            position: absolute;
+            top: 55%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-left: 60px solid transparent;
+            border-right: 60px solid transparent;
+            border-bottom: 50px solid rgba(255,255,255,0.25);
+        }
+        .shine {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.4) 50%, transparent 100%);
+            transition: left 0.6s ease;
+            pointer-events: none;
+            border-radius: 0 0 15px 15px;
+        }
+        .envelope-container:hover .shine { left: 150%; }
+        .card {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%) scale(0.95);
+            width: 240px;
+            min-height: 350px;
+            background: linear-gradient(180deg, #ffffff 0%, #fff5f8 100%);
+            border-radius: 10px;
+            box-shadow: 0 15px 35px rgba(236, 64, 122, 0.25), 0 5px 15px rgba(0, 0, 0, 0.08), inset 0 0 50px rgba(255,255,255,0.5);
+            padding: 25px 20px;
+            opacity: 0;
+            transition: all 0.8s cubic-bezier(0.34, 1.5, 0.64, 1);
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .card.show { opacity: 1; transform: translateX(-50%) translateY(-200px) scale(1); }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 1px solid rgba(236, 64, 122, 0.2);
+            border-radius: 5px;
+            pointer-events: none;
+        }
+        .tulip-box {
+            width: 130px;
+            height: 150px;
+            margin-bottom: 20px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+        .tulip-svg {
+            width: 100%;
+            height: 100%;
+            animation: tulipSway 5s ease-in-out infinite;
+            transform-origin: bottom center;
+            filter: drop-shadow(0 6px 18px rgba(236, 64, 122, 0.35));
+        }
+        @keyframes tulipSway { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+        .tulip-glow {
+            position: absolute;
+            top: 28%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle, rgba(236, 64, 122, 0.22) 0%, rgba(244, 143, 177, 0.12) 40%, transparent 70%);
+            animation: glowPulse 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes glowPulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+        .sparkles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            top: 0;
+            left: 0;
+        }
+        .sparkle {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: radial-gradient(circle, #fff 50%, #f8bbd0 100%);
+            border-radius: 50%;
+            animation: sparkleFloat 3s ease-in-out infinite;
+            box-shadow: 0 0 6px #fff;
+        }
+        .sparkle:nth-child(1) { left: 12%; top: 12%; }
+        .sparkle:nth-child(2) { left: 82%; top: 18%; animation-delay: 0.5s; }
+        .sparkle:nth-child(3) { left: 22%; top: 62%; animation-delay: 1s; }
+        .sparkle:nth-child(4) { left: 78%; top: 58%; animation-delay: 1.5s; }
+        .sparkle:nth-child(5) { left: 48%; top: 8%; animation-delay: 2s; }
+        .sparkle:nth-child(6) { left: 32%; top: 42%; animation-delay: 2.5s; }
+        .sparkle:nth-child(7) { left: 68%; top: 32%; animation-delay: 0.8s; }
+        .sparkle:nth-child(8) { left: 18%; top: 82%; animation-delay: 1.2s; }
+        @keyframes sparkleFloat {
+            0%, 100% { opacity: 0; transform: translateY(0); }
+            25% { opacity: 1; transform: translateY(-10px); }
+            50% { opacity: 0.7; transform: translateY(-20px); }
+            75% { opacity: 1; transform: translateY(-30px); }
+            100% { opacity: 0; transform: translateY(-40px); }
+        }
+        /* Animaciones de los pétalos */
+        .tulip-svg .petal-back { animation: petalBreathe 4s ease-in-out infinite; transform-origin: center bottom; }
+        .tulip-svg .petal-left { animation: petalLeftMove 4s ease-in-out infinite; transform-origin: right bottom; }
+        .tulip-svg .petal-right { animation: petalRightMove 4s ease-in-out infinite; transform-origin: left bottom; }
+        .tulip-svg .petal-front { animation: petalFrontMove 4s ease-in-out infinite; transform-origin: center bottom; }
+        @keyframes petalBreathe { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.03); } }
+        @keyframes petalLeftMove { 0%, 100% { transform: rotate(-1deg); } 50% { transform: rotate(1deg); } }
+        @keyframes petalRightMove { 0%, 100% { transform: rotate(1deg); } 50% { transform: rotate(-1deg); } }
+        @keyframes petalFrontMove { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.02); } }
+        .tulip-svg .leaf-left { animation: leafSway 5s ease-in-out infinite; transform-origin: right bottom; }
+        .tulip-svg .leaf-right { animation: leafSwayReverse 5s ease-in-out infinite; transform-origin: left bottom; }
+        @keyframes leafSway { 0%, 100% { transform: rotate(-1deg); } 50% { transform: rotate(2deg); } }
+        @keyframes leafSwayReverse { 0%, 100% { transform: rotate(1deg); } 50% { transform: rotate(-2deg); } }
+        .message {
+            color: #880e4f;
+            font-family: 'Great Vibes', cursive;
+            font-size: 32px;
+            text-align: center;
+            line-height: 1.5;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: all 0.8s ease 0.4s;
+            text-shadow: 1px 1px 2px rgba(136, 14, 79, 0.1);
+        }
+        .card.show .message { opacity: 1; transform: translateY(0); }
+        .hint {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #ad1457;
+            font-size: 13px;
+            letter-spacing: 2px;
+            opacity: 0.8;
+            text-transform: uppercase;
+            animation: pulse 2s ease-in-out infinite;
+            z-index: 50;
+        }
+        .hint.hidden { opacity: 0; pointer-events: none; transition: all 0.5s ease; }
+        @keyframes pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+        .falling-petal {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: linear-gradient(135deg, #f48fb1 0%, #ec407a 100%);
+            border-radius: 50%;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 50;
+        }
+        .falling-petal:nth-child(1) { left: 15%; animation: fallPetal1 12s linear infinite; animation-delay: 1s; }
+        .falling-petal:nth-child(2) { left: 50%; animation: fallPetal2 14s linear infinite; animation-delay: 3s; }
+        .falling-petal:nth-child(3) { left: 80%; animation: fallPetal3 11s linear infinite; animation-delay: 5s; }
+        @keyframes fallPetal1 { 0% { opacity: 0; transform: translateY(-20px) rotate(0deg); } 10% { opacity: 0.9; } 90% { opacity: 0.2; } 100% { opacity: 0; transform: translateY(100vh) rotate(360deg); } }
+        @keyframes fallPetal2 { 0% { opacity: 0; transform: translateY(-20px) rotate(45deg); } 10% { opacity: 0.8; } 90% { opacity: 0.3; } 100% { opacity: 0; transform: translateY(100vh) rotate(-300deg); } }
+        @keyframes fallPetal3 { 0% { opacity: 0; transform: translateY(-20px) rotate(-20deg); } 10% { opacity: 0.85; } 90% { opacity: 0.25; } 100% { opacity: 0; transform: translateY(100vh) rotate(280deg); } }
+        .open-glow {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(236, 64, 122, 0.15) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 1.2s ease 0.3s;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .card.show ~ .open-glow { opacity: 1; }
+        .click-particle {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, #fff 30%, #f48fb1 100%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        @media (max-width: 380px) {
+            .envelope-container { width: 220px; height: 160px; }
+            .card { width: 190px; min-height: 280px; padding: 18px 14px; }
+            .card.show { transform: translateX(-50%) translateY(-150px) scale(0.9); }
+            .tulip-box { width: 105px; height: 125px; margin-bottom: 12px; }
+            .message { font-size: 20px; }
+            .hint { font-size: 11px; bottom: 20px; }
+        }
+        @media (min-width: 381px) and (max-width: 480px) {
+            .envelope-container { width: 250px; height: 180px; }
+            .card { width: 215px; min-height: 320px; }
+            .card.show { transform: translateX(-50%) translateY(-175px) scale(0.95); }
+            .tulip-box { width: 115px; height: 135px; }
+            .message { font-size: 24px; }
+        }
+        @media (min-width: 769px) {
+            .envelope-container { width: 320px; height: 240px; }
+            .card { width: 280px; min-height: 400px; padding: 32px 26px; }
+            .card.show { transform: translateX(-50%) translateY(-230px) scale(1); }
+            .tulip-box { width: 145px; height: 165px; margin-bottom: 25px; }
+            .message { font-size: 34px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts">
+        <span class="heart">♥</span>
+        <span class="heart">♥</span>
+        <span class="heart">♥</span>
+        <span class="heart">♥</span>
+        <span class="heart">♥</span>
+        <span class="heart">♥</span>
+        <span class="heart">♥</span>
+        <span class="heart">♥</span>
+    </div>
+    <div class="falling-petal"></div>
+    <div class="falling-petal"></div>
+    <div class="falling-petal"></div>
+    <div class="main-container">
+        <div class="envelope-container" id="envelopeContainer">
+            <div class="envelope" id="envelope">
+                <div class="envelope-flap"></div>
+                <div class="envelope-back">
+                    <div class="envelope-lines"></div>
+                    <div class="shine"></div>
+                </div>
+            </div>
+            <div class="card" id="card">
+                <div class="tulip-glow"></div>
+                <div class="sparkles">
+                    <span class="sparkle"></span>
+                    <span class="sparkle"></span>
+                    <span class="sparkle"></span>
+                    <span class="sparkle"></span>
+                    <span class="sparkle"></span>
+                    <span class="sparkle"></span>
+                    <span class="sparkle"></span>
+                    <span class="sparkle"></span>
+                </div>
+                <div class="tulip-box">
+                    <svg class="tulip-svg" viewBox="0 0 80 135" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <!-- Gradiente del tallo -->
+                            <linearGradient id="stemGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#2e7d32"/>
+                                <stop offset="30%" style="stop-color:#43a047"/>
+                                <stop offset="70%" style="stop-color:#43a047"/>
+                                <stop offset="100%" style="stop-color:#2e7d32"/>
+                            </linearGradient>
+                            <!-- Gradiente pétalo trasero -->
+                            <linearGradient id="petalBackGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#f06292"/>
+                                <stop offset="100%" style="stop-color:#c2185b"/>
+                            </linearGradient>
+                            <!-- Gradiente pétalos laterales -->
+                            <linearGradient id="petalSideGrad" x1="100%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#fce4ec"/>
+                                <stop offset="50%" style="stop-color:#f48fb1"/>
+                                <stop offset="100%" style="stop-color:#d81b60"/>
+                            </linearGradient>
+                            <!-- Gradiente pétalo frontal -->
+                            <linearGradient id="petalFrontGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+                                <stop offset="0%" style="stop-color:#ffffff"/>
+                                <stop offset="30%" style="stop-color:#fce4ec"/>
+                                <stop offset="100%" style="stop-color:#f48fb1"/>
+                            </LinearGradient>
+                            <!-- Gradiente hojas -->
+                            <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#66bb6a"/>
+                                <stop offset="100%" style="stop-color:#2e7d32"/>
+                            </linearGradient>
+                            <!-- Filtro de brillo -->
+                            <filter id="glow">
+                                <feGaussianBlur stdDeviation="1.5" result="coloredBlur"/>
+                                <feMerge>
+                                    <feMergeNode in="coloredBlur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                        </defs>
+                        <!-- === TALLO === -->
+                        <path d="M40,70 Q38,105 40,130" stroke="url(#stemGrad)" stroke-width="5" fill="none" stroke-linecap="round"/>
+                        <!-- Highlight del tallo -->
+                        <path d="M40,70 Q38,105 40,130" stroke="#81c784" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.4"/>
+                        <!-- Base del tallo -->
+                        <ellipse cx="40" cy="70" rx="8" ry="5" fill="#388e3c"/>
+                        <ellipse cx="40" cy="69" rx="5" ry="3" fill="#4caf50" opacity="0.5"/>
+                        <!-- === HOJAS === -->
+                        <!-- Hoja izquierda -->
+                        <g class="leaf-left">
+                            <path d="M40,115 Q15,108 8,125 Q22,130 40,118" fill="url(#leafGrad)"/>
+                            <!-- Nervadura hoja izquierda -->
+                            <path d="M40,115 Q25,113 15,120" stroke="#2e7d32" stroke-width="1" fill="none" opacity="0.4"/>
+                        </g>
+                        <!-- Hoja derecha -->
+                        <g class="leaf-right">
+                            <path d="M40,120 Q65,112 72,130 Q58,135 40,122" fill="url(#leafGrad)"/>
+                            <!-- Nervadura hoja derecha -->
+                            <path d="M40,120 Q55,118 65,125" stroke="#2e7d32" stroke-width="1" fill="none" opacity="0.4"/>
+                        </g>
+                        <!-- Hoja pequeña -->
+                        <path d="M40,100 Q30,96 25,105 Q35,108 40,102" fill="#66bb6a" opacity="0.8"/>
+                        <!-- === FLOR === -->
+                        <!-- Pétalo trasero (el más grande y oscuro) -->
+                        <g class="petal-back">
+                            <ellipse cx="40" cy="38" rx="20" ry="28" fill="url(#petalBackGrad)"/>
+                            <ellipse cx="40" cy="36" rx="17" ry="25" fill="#ad1457"/>
+                            <!-- Detalles del pétalo trasero -->
+                            <path d="M40,15 Q36,25 35,38" stroke="#880e4f" stroke-width="0.8" fill="none" opacity="0.3"/>
+                            <path d="M40,15 Q44,25 45,38" stroke="#880e4f" stroke-width="0.8" fill="none" opacity="0.3"/>
+                            <!-- Brillo pétalo trasero -->
+                            <ellipse cx="32" cy="22" rx="5" ry="10" fill="white" opacity="0.3" transform="rotate(-10 32 22)"/>
+                            <ellipse cx="48" cy="22" rx="5" ry="10" fill="white" opacity="0.3" transform="rotate(10 48 22)"/>
+                        </g>
+                        <!-- Pétalo izquierdo -->
+                        <g class="petal-left">
+                            <ellipse cx="26" cy="40" rx="14" ry="22" fill="url(#petalSideGrad)" transform="rotate(-12 26 40)"/>
+                            <!-- Brillo pétalo izquierdo -->
+                            <ellipse cx="22" cy="30" rx="4" ry="8" fill="white" opacity="0.4" transform="rotate(-15 22 30)"/>
+                            <ellipse cx="28" cy="24" rx="3" ry="5" fill="white" opacity="0.3"/>
+                        </g>
+                        <!-- Pétalo derecho -->
+                        <g class="petal-right">
+                            <ellipse cx="54" cy="40" rx="14" ry="22" fill="url(#petalSideGrad)" transform="rotate(12 54 40)"/>
+                            <!-- Brillo pétalo derecho -->
+                            <ellipse cx="58" cy="30" rx="4" ry="8" fill="white" opacity="0.4" transform="rotate(15 58 30)"/>
+                            <ellipse cx="52" cy="24" rx="3" ry="5" fill="white" opacity="0.3"/>
+                        </g>
+                        <!-- Pétalo frontal central -->
+                        <g class="petal-front">
+                            <ellipse cx="40" cy="34" rx="14" ry="22" fill="url(#petalFrontGrad)"/>
+                            <ellipse cx="38" cy="30" rx="11" ry="18" fill="#f8bbd0"/>
+                            <!-- Brillos del pétalo frontal -->
+                            <ellipse cx="34" cy="22" rx="5" ry="9" fill="white" opacity="0.6" transform="rotate(-8 34 22)"/>
+                            <ellipse cx="46" cy="22" rx="5" ry="9" fill="white" opacity="0.6" transform="rotate(8 46 22)"/>
+                            <ellipse cx="40" cy="28" rx="4" ry="6" fill="white" opacity="0.5"/>
+                            <!-- Detalle central -->
+                            <path d="M40,16 Q38,24 38,34" stroke="#f48fb1" stroke-width="0.8" fill="none" opacity="0.4"/>
+                            <path d="M40,16 Q42,24 42,34" stroke="#f48fb1" stroke-width="0.8" fill="none" opacity="0.4"/>
+                        </g>
+                        <!-- === ESTAMBRES === -->
+                        <g filter="url(#glow)">
+                            <!-- Estambre izquierdo -->
+                            <line x1="35" y1="42" x2="30" y2="24" stroke="#ffd54f" stroke-width="1.8" stroke-linecap="round"/>
+                            <ellipse cx="30" cy="24" rx="2.5" ry="3" fill="#ffb300"/>
+                            <ellipse cx="29" cy="23" rx="1" ry="1.5" fill="#ffca28" opacity="0.7"/>
+                            <!-- Estambre central -->
+                            <line x1="40" y1="40" x2="40" y2="20" stroke="#ffd54f" stroke-width="1.8" stroke-linecap="round"/>
+                            <ellipse cx="40" cy="20" rx="2.5" ry="3" fill="#ffb300"/>
+                            <ellipse cx="39" cy="19" rx="1" ry="1.5" fill="#ffca28" opacity="0.7"/>
+                            <!-- Estambre derecho -->
+                            <line x1="45" y1="42" x2="50" y2="24" stroke="#ffd54f" stroke-width="1.8" stroke-linecap="round"/>
+                            <ellipse cx="50" cy="24" rx="2.5" ry="3" fill="#ffb300"/>
+                            <ellipse cx="49" cy="23" rx="1" ry="1.5" fill="#ffca28" opacity="0.7"/>
+                        </g>
+                        <!-- === BRILLOS FINALES === -->
+                        <ellipse cx="25" cy="35" rx="2" ry="4" fill="white" opacity="0.35" transform="rotate(-20 25 35)"/>
+                        <ellipse cx="55" cy="35" rx="2" ry="4" fill="white" opacity="0.35" transform="rotate(20 55 35)"/>
+                        <!-- Sombra en la base de la flor -->
+                        <ellipse cx="40" cy="68" rx="10" ry="4" fill="rgba(0,0,0,0.1)"/>
+                        <ellipse cx="40" cy="67" rx="7" ry="2.5" fill="rgba(0,0,0,0.05)"/>
+                    </svg>
+                </div>
+                <div class="message">Para ti,<br>que nunca te rindes :3</div>
+            </div>
+            <div class="open-glow"></div>
+        </div>
+    </div>
+    <div class="hint" id="hint">Toca el sobre</div>
+    <script>
+        const container = document.getElementById('envelopeContainer');
+        const envelope = document.getElementById('envelope');
+        const card = document.getElementById('card');
+        const hint = document.getElementById('hint');
+        let opened = false;
+        container.addEventListener('click', function() {
+            if (opened) return;
+            opened = true;
+            hint.classList.add('hidden');
+            envelope.classList.add('open');
+            setTimeout(function() { card.classList.add('show'); }, 350);
+        });
+        document.addEventListener('click', function(e) {
+            if (!opened) return;
+            for (let i = 0; i < 5; i++) { createParticle(e.clientX, e.clientY); }
+        });
+        function createParticle(x, y) {
+            const particle = document.createElement('div');
+            particle.className = 'click-particle';
+            const size = Math.random() * 6 + 4;
+            const angle = Math.random() * Math.PI * 2;
+            const velocity = Math.random() * 80 + 40;
+            const tx = Math.cos(angle) * velocity;
+            const ty = Math.sin(angle) * velocity - 30;
+            particle.style.cssText = `left: ${x}px; top: ${y}px; width: ${size}px; height: ${size}px; --tx: ${tx}px; --ty: ${ty}px;`;
+            particle.animate([{ opacity: 1, transform: 'translate(0, 0) scale(1)' }, { opacity: 0, transform: `translate(${tx}px, ${ty}px) scale(0.3)` }], { duration: 900, easing: 'ease-out' });
+            document.body.appendChild(particle);
+            setTimeout(() => { particle.remove(); }, 900);
+        }
+        document.addEventListener('dblclick', function(e) { e.preventDefault(); }, { passive: false });
+        container.addEventListener('touchstart', function(e) { e.preventDefault(); container.click(); }, { passive: false });
+    </script>
+</body>
+</html>
